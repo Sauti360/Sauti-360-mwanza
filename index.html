@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAUTI 360° — Mwanza Pilot</title>
+<style>
+:root{--navy:#102d50;--blue:#1769aa;--teal:#0d9488;--bg:#f3f6fa;--ink:#172638;--muted:#65758a;--line:#dce4ed;--white:#fff;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102d50,#1769aa);color:#fff;padding:20px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{font-size:21px;margin:0;letter-spacing:.3px}.brand small{color:#d7e8f8}
+header button{background:#fff;color:var(--navy);border:0;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.hero h2{margin:0 0 7px;font-size:26px;color:var(--navy)}.hero p{margin:0;color:var(--muted);max-width:690px}.pilot{background:#e7f5f3;color:#08766e;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:700;color:var(--muted)}.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}.panel h3{margin:0 0 5px;color:var(--navy);font-size:20px}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:13px;color:#33465c}input,select,textarea{width:100%;border:1px solid #cbd6e2;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:105px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--blue);color:#fff}.btn.secondary{background:#e9f0f7;color:var(--navy)}.btn.teal{background:var(--teal)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.notice{padding:12px 14px;border-radius:11px;background:#edf5fc;color:#254d70;font-size:13px;margin-top:12px}.airesult{border:1px solid #c9e8e4;background:#f0faf8;border-radius:12px;padding:13px;margin-top:12px;display:none}.airesult strong{color:#08766e}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff}.stat b{font-size:25px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.issue{border:1px solid var(--line);border-radius:13px;padding:14px}.issue h4{margin:0 0 5px}.meta{font-size:12px;color:var(--muted);margin-bottom:8px}.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#edf2f7;font-size:11px;font-weight:800;margin:3px 4px 3px 0}.pill.pending{background:#fff4dc;color:#8a5a00}.pill.progress{background:#e7f1ff;color:#175a9b}.pill.done{background:#e5f7ed;color:#14733e}
+.issue select{margin-top:10px;padding:8px;font-size:13px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{max-width:1120px;margin:24px auto;padding:0 16px 28px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+@media(max-width:700px){.grid,.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:22px}}
+</style>
+
+<meta name="theme-color" content="#123B64">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+
+</head>
+<body>
+<header><div class="brand"><div class="mark">S</div><div><h1>SAUTI 360°</h1><small id="tagline">Kila sauti isikike. Kila changamoto ifuatiliwe.</small></div></div><button id="langBtn" onclick="toggleLang()">English</button></header>
+<main>
+<section class="hero"><div><h2 id="welcome">Wananchi na viongozi, pamoja kutatua changamoto.</h2><p id="intro">Jukwaa la kidijitali la kupokea changamoto za jamii, kuzichambua na kuziunganisha na mamlaka zinazohusika.</p></div><span class="pilot">MWANZA PILOT • TANZANIA</span></section>
+<nav class="tabs"><button class="tab active" data-tab="citizen" onclick="showTab('citizen')" id="tabCitizen">Wananchi</button><button class="tab" data-tab="leader" onclick="showTab('leader')" id="tabLeader">Viongozi</button><button class="tab" data-tab="dashboard" onclick="showTab('dashboard')" id="tabDash">Dashboard</button></nav>
+
+<section id="citizen" class="panel">
+<h3 id="citTitle">Ripoti changamoto ya jamii</h3><p class="sub" id="citSub">Eleza changamoto kwa ufupi. Mfumo utapendekeza kundi na mamlaka ya kuwasiliana nayo.</p>
+<form id="issueForm">
+<div class="grid">
+<div class="field"><label id="labName" for="name">Jina (hiari)</label><input id="name" placeholder="Jina lako / Your name"></div>
+<div class="field"><label id="labArea" for="area">Eneo la Mwanza</label><input id="area" required placeholder="Mfano: Nyamagana, Ilemela, Sengerema"></div>
+<div class="field full"><label id="labTitle" for="title">Kichwa cha changamoto</label><input id="title" required placeholder="Mfano: Ukosefu wa maji safi"></div>
+<div class="field"><label id="labCat" for="category">Aina ya changamoto (unaweza kuchagua)</label><select id="category"><option value="">AI ipendekeze / Let AI suggest</option><option>Maji</option><option>Afya</option><option>Elimu</option><option>Barabara na miundombinu</option><option>Mazingira</option><option>Usalama wa jamii</option><option>Huduma za kijamii</option><option>Nyingine</option></select></div>
+<div class="field"><label id="labContact" for="contact">Mawasiliano (hiari)</label><input id="contact" placeholder="Simu au barua pepe (optional)"></div>
+<div class="field full"><label id="labDesc" for="description">Maelezo ya changamoto</label><textarea id="description" required placeholder="Eleza nini kimetokea, wapi na kwa muda gani..."></textarea></div>
+</div>
+<div class="actions"><button class="btn" type="submit" id="submitBtn">Chambua na tuma taarifa</button><button class="btn secondary" type="reset" id="resetBtn">Futa</button></div>
+<div id="aiResult" class="airesult"></div>
+<div class="notice" id="privacyNote">Usiweke taarifa nyeti au za siri. Kwa toleo hili la majaribio, taarifa huhifadhiwa kwenye kifaa hiki pekee; hazitumwi kwa mamlaka halisi.</div>
+</form>
+</section>
+
+<section id="leader" class="panel hidden">
+<h3 id="leaderTitle">Eneo la viongozi</h3><p class="sub" id="leaderSub">Angalia taarifa zilizowasilishwa, pendekezo la AI na sasisha hatua ya kushughulikia.</p>
+<div class="notice" id="leaderNote">Onyo: Hili ni onyesho la majaribio. Akaunti za viongozi na uthibitishaji rasmi vitaongezwa kwenye toleo la server.</div>
+<div id="leaderList" class="cards"></div>
+</section>
+
+<section id="dashboard" class="panel hidden">
+<h3 id="dashTitle">Muhtasari wa changamoto</h3><p class="sub" id="dashSub">Takwimu za taarifa zilizorekodiwa kwenye kifaa hiki.</p>
+<div class="stats"><div class="stat"><b id="total">0</b><span id="sTotal">Jumla ya taarifa</span></div><div class="stat"><b id="pending">0</b><span id="sPending">Zinasubiri</span></div><div class="stat"><b id="progress">0</b><span id="sProgress">Zinaendelea</span></div><div class="stat"><b id="resolved">0</b><span id="sResolved">Zimetatuliwa</span></div></div>
+<div id="dashList" class="cards"></div>
+</section>
+</main>
+<footer>SAUTI 360° • Mwanza Pilot • Prototype v0.1. This demo does not send reports to public authorities and does not use a live AI service.</footer>
+<script>
+const dict={
+en:{tagline:"Every voice heard. Every issue tracked.",welcome:"Citizens and leaders, solving community challenges together.",intro:"A digital platform to receive community issues, analyse them and connect them with relevant authorities.",citizen:"Citizens",leader:"Leaders",dashboard:"Dashboard",citTitle:"Report a community issue",citSub:"Describe the issue. The system will suggest a category and relevant authority.",name:"Name (optional)",area:"Mwanza location",title:"Issue title",cat:"Issue category (optional)",contact:"Contact (optional)",desc:"Issue details",submit:"Analyse and submit",reset:"Clear",privacy:"Do not enter sensitive information. In this demo, reports are stored only on this device; they are not sent to real authorities.",leaderTitle:"Leaders' workspace",leaderSub:"Review submitted reports, see AI suggestions and update the handling status.",leaderNote:"Demo notice: verified leader accounts and official routing will be added in the server-backed version.",dashTitle:"Issue overview",dashSub:"Statistics for reports saved on this device.",total:"Total reports",pending:"Pending",progress:"In progress",resolved:"Resolved",empty:"No reports yet. Submit a test report in the Citizens section.",authority:"Suggested authority",status:"Status",date:"Submitted",details:"Details",new:"Received",working:"In progress",done:"Resolved",review:"Needs review",privacyTitle:"Privacy",ref:"Reference",ai:"SAUTI AI suggestion",route:"Suggested routing",manual:"Please verify this recommendation before official referral.",unknown:"Other / needs manual review",updated:"Status updated.",enName:"Name",enArea:"Area",enCategory:"Category",enDescription:"Description"},
+sw:{tagline:"Kila sauti isikike. Kila changamoto ifuatiliwe.",welcome:"Wananchi na viongozi, pamoja kutatua changamoto.",intro:"Jukwaa la kidijitali la kupokea changamoto za jamii, kuzichambua na kuziunganisha na mamlaka zinazohusika.",citizen:"Wananchi",leader:"Viongozi",dashboard:"Dashboard",citTitle:"Ripoti changamoto ya jamii",citSub:"Eleza changamoto. Mfumo utapendekeza kundi na mamlaka inayohusika.",name:"Jina (hiari)",area:"Eneo la Mwanza",title:"Kichwa cha changamoto",cat:"Aina ya changamoto (hiari)",contact:"Mawasiliano (hiari)",desc:"Maelezo ya changamoto",submit:"Chambua na tuma taarifa",reset:"Futa",privacy:"Usiweke taarifa nyeti. Kwa toleo hili la majaribio, taarifa huhifadhiwa kwenye kifaa hiki pekee; hazitumwi kwa mamlaka halisi.",leaderTitle:"Eneo la viongozi",leaderSub:"Kagua taarifa zilizowasilishwa, pendekezo la AI na sasisha hatua ya kushughulikia.",leaderNote:"Onyo: Hili ni onyesho la majaribio. Akaunti za viongozi na uthibitishaji rasmi vitaongezwa kwenye toleo la server.",dashTitle:"Muhtasari wa changamoto",dashSub:"Takwimu za taarifa zilizorekodiwa kwenye kifaa hiki.",total:"Jumla ya taarifa",pending:"Zinasubiri",progress:"Zinaendelea",resolved:"Zimetatuliwa",empty:"Bado hakuna taarifa. Wasilisha taarifa ya majaribio kwenye sehemu ya Wananchi.",authority:"Mamlaka inayopendekezwa",status:"Hali",date:"Tarehe",details:"Maelezo",new:"Imepokelewa",working:"Inaendelea",done:"Imetatuliwa",review:"Inahitaji uhakiki",ai:"Pendekezo la SAUTI AI",route:"Uelekezaji unaopendekezwa",manual:"Thibitisha pendekezo hili kabla ya kupeleka taarifa rasmi.",unknown:"Nyingine / inahitaji uhakiki wa mtu",updated:"Hali ya taarifa imebadilishwa.",enName:"Jina",enArea:"Eneo",enCategory:"Aina",enDescription:"Maelezo"}
+};
+let lang="sw", reports=JSON.parse(localStorage.getItem("sauti360_reports")||"[]");
+function t(k){return dict[lang][k]||k}
+function toggleLang(){lang=lang==="sw"?"en":"sw";document.getElementById("langBtn").textContent=lang==="sw"?"English":"Kiswahili";applyLang();render()}
+function applyLang(){
+const ids={tagline:"tagline",welcome:"welcome",intro:"intro",tabCitizen:"citizen",tabLeader:"leader",tabDash:"dashboard",citTitle:"citTitle",citSub:"citSub",labName:"name",labArea:"area",labTitle:"title",labCat:"cat",labContact:"contact",labDesc:"desc",submitBtn:"submit",resetBtn:"reset",privacyNote:"privacy",leaderTitle:"leaderTitle",leaderSub:"leaderSub",leaderNote:"leaderNote",dashTitle:"dashTitle",dashSub:"dashSub",sTotal:"total",sPending:"pending",sProgress:"progress",sResolved:"resolved"};
+Object.entries(ids).forEach(([id,key])=>{let el=document.getElementById(id);if(el)el.textContent=t(key)});
+}
+function showTab(id){["citizen","leader","dashboard"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));render()}
+function classify(text,selected){
+if(selected&&selected!=="Nyingine")return selected;
+let s=text.toLowerCase();
+let rules=[["Maji",["maji","water","bomba","kisima","mfereji"]],["Afya",["hospital","afya","zahanati","dawa","mgonjwa","clinic"]],["Elimu",["shule","elimu","mwalimu","darasa","school"]],["Barabara na miundombinu",["barabara","daraja","road","taa za barabarani","miundombinu"]],["Mazingira",["taka","uchafu","mazingira","mafuriko","miti","environment"]],["Usalama wa jamii",["wizi","usalama","vurugu","crime","polisi"]],["Huduma za kijamii",["huduma","soko","choo","social service"]]];
+for(let [cat,words] of rules)if(words.some(w=>s.includes(w)))return cat;return "Nyingine";
+}
+function authority(cat){
+return {"Maji":"Mamlaka ya huduma ya maji ya eneo husika / Halmashauri","Afya":"Kituo cha afya na Ofisi ya Afya ya Halmashauri","Elimu":"Uongozi wa shule na Ofisi ya Elimu ya Halmashauri","Barabara na miundombinu":"Halmashauri, TARURA au TANROADS kulingana na umiliki wa barabara","Mazingira":"Kitengo cha mazingira cha Halmashauri; mamlaka nyingine kulingana na aina ya suala","Usalama wa jamii":"Polisi au uongozi wa serikali za mitaa kulingana na suala","Huduma za kijamii":"Idara husika ya Halmashauri","Nyingine":"Uhakiki wa mtu unahitajika kabla ya kuelekeza"}[cat]||"Uhakiki wa mtu unahitajika";
+}
+document.getElementById("issueForm").addEventListener("submit",e=>{
+e.preventDefault();let title=document.getElementById("title").value.trim(),desc=document.getElementById("description").value.trim(),area=document.getElementById("area").value.trim();
+let cat=classify(title+" "+desc,document.getElementById("category").value);
+let item={id:"S360-"+Date.now().toString().slice(-7),name:document.getElementById("name").value.trim(),area,title,category:cat,contact:document.getElementById("contact").value.trim(),description:desc,authority:authority(cat),status:"new",date:new Date().toISOString()};
+reports.unshift(item);save();
+let box=document.getElementById("aiResult");box.style.display="block";box.innerHTML=`<strong>${t("ai")}</strong><br>${lang==="sw"?"Kundi lililotambuliwa":"Detected category"}: <b>${item.category}</b><br><b>${t("route")}:</b> ${item.authority}<br><small>${t("manual")}</small><br><br><b>${t("ref")}:</b> ${item.id}`;
+e.target.reset();render();
+});
+function save(){localStorage.setItem("sauti360_reports",JSON.stringify(reports))}
+function statusLabel(s){return s==="new"?t("new"):s==="working"?t("working"):s==="done"?t("done"):t("review")}
+function card(r,leader=false){return `<article class="issue"><h4>${esc(r.title)}</h4><div class="meta">${esc(r.id)} • ${esc(r.area)} • ${new Date(r.date).toLocaleDateString()}</div><span class="pill">${esc(r.category)}</span><span class="pill ${r.status==="done"?"done":r.status==="working"?"progress":"pending"}">${statusLabel(r.status)}</span><p><b>${t("details")}:</b> ${esc(r.description)}</p><p><b>${t("authority")}:</b> ${esc(r.authority)}</p>${r.name?`<p><b>${t("enName")}:</b> ${esc(r.name)}</p>`:""}${leader?`<label>${t("status")}</label><select onchange="updateStatus('${r.id}',this.value)"><option value="new" ${r.status==="new"?"selected":""}>${t("new")}</option><option value="working" ${r.status==="working"?"selected":""}>${t("working")}</option><option value="done" ${r.status==="done"?"selected":""}>${t("done")}</option><option value="review" ${r.status==="review"?"selected":""}>${t("review")}</option></select>`:""}</article>`}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateStatus(id,status){reports=reports.map(r=>r.id===id?{...r,status}:r);save();render()}
+function render(){
+let list=reports.length?reports.map(r=>card(r,true)).join(""):`<div class="empty">${t("empty")}</div>`;
+document.getElementById("leaderList").innerHTML=list;
+document.getElementById("dashList").innerHTML=reports.length?reports.map(r=>card(r,false)).join(""):`<div class="empty">${t("empty")}</div>`;
+document.getElementById("total").textContent=reports.length;
+document.getElementById("pending").textContent=reports.filter(r=>r.status==="new"||r.status==="review").length;
+document.getElementById("progress").textContent=reports.filter(r=>r.status==="working").length;
+document.getElementById("resolved").textContent=reports.filter(r=>r.status==="done").length;
+}
+applyLang();render();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline mode unavailable:', err));
+  });
+}
+</script>
+
+</body></html>
